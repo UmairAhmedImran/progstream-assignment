@@ -1,0 +1,195 @@
+{
+  "id": "sample-contact-form",
+  "version": 1,
+  "name": "Contact & Preferences",
+  "description": "Sample form demonstrating sections, validations, and conditional fields.",
+  "sections": [
+    {
+      "id": "section-basic-info",
+      "title": "Basic Information",
+      "description": "Tell us who you are.",
+      "order": 0,
+      "fields": [
+        {
+          "id": "field-first-name",
+          "type": "text",
+          "label": "First name",
+          "name": "firstName",
+          "placeholder": "Enter your first name",
+          "required": true,
+          "defaultValue": "",
+          "columnSpan": 2,
+          "order": 0,
+          "validationRules": [
+            {
+              "type": "required",
+              "message": "First name is required."
+            },
+            {
+              "type": "minLength",
+              "value": 3,
+              "message": "First name must be at least 3 characters."
+            }
+          ]
+        },
+        {
+          "id": "field-last-name",
+          "type": "text",
+          "label": "Last name",
+          "name": "lastName",
+          "placeholder": "Enter your last name",
+          "required": true,
+          "defaultValue": "",
+          "columnSpan": 2,
+          "order": 1,
+          "validationRules": [
+            {
+              "type": "required",
+              "message": "Last name is required."
+            }
+          ]
+        },
+        {
+          "id": "field-email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "placeholder": "you@example.com",
+          "required": true,
+          "defaultValue": "",
+          "columnSpan": 2,
+          "order": 2,
+          "validationRules": [
+            {
+              "type": "required",
+              "message": "Email is required."
+            },
+            {
+              "type": "email",
+              "message": "Please enter a valid email address."
+            }
+          ]
+        },
+        {
+          "id": "field-dob",
+          "type": "date",
+          "label": "Date of birth",
+          "name": "dateOfBirth",
+          "required": false,
+          "columnSpan": 2,
+          "order": 3,
+          "validationRules": []
+        }
+      ]
+    },
+    {
+      "id": "section-preferences",
+      "title": "Contact Preferences",
+      "description": "How should we contact you?",
+      "order": 1,
+      "fields": [
+        {
+          "id": "field-preferred-channel",
+          "type": "radio",
+          "label": "Preferred contact channel",
+          "name": "preferredChannel",
+          "required": true,
+          "columnSpan": 4,
+          "order": 0,
+          "options": [
+            { "label": "Email", "value": "email" },
+            { "label": "Phone", "value": "phone" }
+          ],
+          "validationRules": [
+            {
+              "type": "required",
+              "message": "Please choose a contact channel."
+            }
+          ]
+        },
+        {
+          "id": "field-phone",
+          "type": "text",
+          "label": "Phone number",
+          "name": "phone",
+          "placeholder": "e.g. +1 555 123 4567",
+          "required": false,
+          "columnSpan": 2,
+          "order": 1,
+          "validationRules": [
+            {
+              "type": "pattern",
+              "value": "^\\+?[0-9\\s-]{7,}$",
+              "message": "Please enter a valid phone number."
+            }
+          ],
+          "visibleWhen": [
+            {
+              "field": "preferredChannel",
+              "operator": "equals",
+              "value": "phone"
+            }
+          ]
+        },
+        {
+          "id": "field-newsletter",
+          "type": "toggle",
+          "label": "Subscribe to newsletter",
+          "name": "subscribeNewsletter",
+          "required": false,
+          "defaultValue": false,
+          "columnSpan": 1,
+          "order": 2
+        },
+        {
+          "id": "field-topics",
+          "type": "dropdown",
+          "label": "Topics of interest",
+          "name": "topics",
+          "placeholder": "Choose a topic",
+          "required": false,
+          "columnSpan": 3,
+          "order": 3,
+          "options": [
+            { "label": "Product updates", "value": "updates" },
+            { "label": "Events & webinars", "value": "events" },
+            { "label": "Tutorials & guides", "value": "tutorials" }
+          ],
+          "visibleWhen": [
+            {
+              "field": "subscribeNewsletter",
+              "operator": "equals",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-feedback",
+      "title": "Additional Feedback",
+      "description": "Anything else we should know?",
+      "order": 2,
+      "fields": [
+        {
+          "id": "field-comments",
+          "type": "textarea",
+          "label": "Comments",
+          "name": "comments",
+          "placeholder": "Write your message here...",
+          "required": false,
+          "columnSpan": 4,
+          "order": 0,
+          "validationRules": [
+            {
+              "type": "maxLength",
+              "value": 500,
+              "message": "Comments must be at most 500 characters."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
